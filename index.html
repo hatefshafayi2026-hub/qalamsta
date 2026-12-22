@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>قلمستان | QALAMSTAN</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#080d19;--panel:#111a2b;--gold:#e8c66b;
+ --gold2:#ffe8a0;--muted:#91a0b7;--line:#253149;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:#fff;
+ font-family:Vazirmatn,Tahoma,sans-serif;
+ min-height:100vh;
+ background-image:radial-gradient(ellipse at 50% -20%,#26395b 0%,transparent 55%);
+}
+button,input{font-family:inherit}
+button{cursor:pointer}
+header{
+ padding:17px 18px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--line);
+ position:sticky;top:0;background:#080d19ed;z-index:5;
+ backdrop-filter:blur(15px)
+}
+.logo{font-size:21px;font-weight:900;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#aab5c8}
+.coins{background:#1b2639;border:1px solid #554b2e;padding:8px 13px;border-radius:30px;color:var(--gold);font-size:13px}
+main{max-width:620px;margin:auto;padding:20px 15px 100px}
+.page{display:none;animation:show .3s ease}
+.page.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{
+ padding:30px 20px;border:1px solid #65552e;border-radius:24px;
+ background:linear-gradient(140deg,#1d2c47,#101827 70%);
+ text-align:center;position:relative;overflow:hidden;
+}
+.hero:after{content:"✦";position:absolute;left:15px;top:10px;font-size:65px;color:#ffffff0b}
+.hero .symbol{font-size:48px}
+.hero h1{font-size:27px;color:var(--gold2);margin:8px 0}
+.hero p{font-size:12px;color:#b9c5d8;line-height:2}
+.tag{color:var(--gold);font-size:10px;letter-spacing:3px}
+.section-title{font-size:17px;margin:25px 3px 13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:linear-gradient(145deg,#172238,#101827);
+ border:1px solid var(--line);border-radius:18px;padding:18px 13px;
+ min-height:115px;transition:.2s
+}
+.card:active{transform:scale(.97)}
+.card .emoji{font-size:27px}
+.card h3{font-size:14px;margin:9px 0 3px}
+.card p{font-size:10px;color:var(--muted);margin:0}
+.btn{
+ width:100%;border:0;border-radius:13px;padding:14px;
+ font-size:14px;font-weight:800;
+ background:linear-gradient(120deg,var(--gold),var(--gold2));
+ color:#171717;margin-top:12px
+}
+.btn.dark{background:#202d43;color:#fff;border:1px solid #394965}
+.btn:disabled{opacity:.5}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px;margin-top:15px}
+input{
+ width:100%;padding:14px;border:1px solid var(--line);
+ background:#0b1220;color:white;border-radius:12px;margin:9px 0;
+ outline:none
+}
+input:focus{border-color:var(--gold)}
+label{font-size:12px;color:#c4cede}
+.muted{color:var(--muted);font-size:12px;line-height:2}
+.stat{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.stat:last-child{border:0}
+.option{
+ display:block;width:100%;text-align:right;background:#172238;
+ border:1px solid #35445e;color:white;padding:14px;
+ border-radius:12px;margin:10px 0;font-size:13px
+}
+.option.selected{border-color:var(--gold);background:#473c25}
+.option:disabled{opacity:.8}
+.timer{height:7px;background:#29354a;border-radius:10px;overflow:hidden;margin:13px 0}
+.timer div{height:100%;background:var(--gold);width:100%;transition:width 1s linear}
+nav{
+ position:fixed;bottom:0;left:0;right:0;background:#0d1524f5;
+ border-top:1px solid var(--line);display:flex;justify-content:space-around;
+ padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:6;
+ backdrop-filter:blur(15px)
+}
+nav button{background:none;border:0;color:#9eabc0;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav button span{font-size:20px}
+nav button.active{color:var(--gold)}
+footer{text-align:center;color:#718099;font-size:10px;margin:30px 0}
+.channel{
+ display:block;text-decoration:none;text-align:center;padding:16px;
+ background:linear-gradient(120deg,#c7a64e,#f8e39c);
+ color:#161616;border-radius:14px;font-weight:900;margin-top:22px
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">قلمستان<small>QALAMSTAN</small></div>
+ <div class="coins">🪙 <b id="coinHead">100</b> سکه</div>
+</header>
+
+<main>
+
+<section id="register" class="page active">
+ <div class="hero">
+  <div class="symbol">📚</div>
+  <div class="tag">WELCOME TO QALAMSTAN</div>
+  <h1>به قلمستان خوش آمدی</h1>
+  <p>دانشت را به چالش بکش، امتیاز بگیر و قهرمان ادبیات فارسی شو.</p>
+ </div>
+ <div class="panel">
+  <h3>ساخت حساب کاربری</h3>
+  <label>نام کاربری</label>
+  <input id="username" maxlength="20" placeholder="نام خود را وارد کن">
+  <label>گروه سنی</label>
+  <select id="age" style="width:100%;padding:14px;background:#0b1220;color:white;border:1px solid #253149;border-radius:12px;margin-top:9px">
+   <option value="زیر ۱۸ سال">زیر ۱۸ سال</option>
+   <option value="۱۸ سال و بالاتر">۱۸ سال و بالاتر</option>
+  </select>
+  <button class="btn" onclick="register()">ورود به قلمستان ✦</button>
+ </div>
+ <p class="muted" style="text-align:center">با ورود، اطلاعات حساب روی همین دستگاه ذخیره می‌شود.</p>
+</section>
+
+<section id="home" class="page">
+ <div class="hero">
+  <div class="tag">QALAMSTAN ACADEMY</div>
+  <div class="symbol">🏛️</div>
+  <h1>دنیای دانش و ادبیات</h1>
+  <p id="welcome">به قلمستان خوش آمدی!</p>
+  <button class="btn" onclick="showPage('game')">شروع مسابقه جدید ←</button>
+ </div>
+ <h2 class="section-title">بخش‌های قلمستان</h2>
+ <div class="grid">
+  <div class="card" onclick="showPage('game')"><div class="emoji">🏆</div><h3>مسابقه علمی</h3><p>۱۰ سؤال جذاب ادبیات</p></div>
+  <div class="card" onclick="showPage('daily')"><div class="emoji">🎁</div><h3>جایزه روزانه</h3><p>هر روز ۵۰ سکه رایگان</p></div>
+  <div class="card" onclick="showPage('profile')"><div class="emoji">👤</div><h3>پروفایل من</h3><p>مشاهده وضعیت حساب</p></div>
+  <div class="card" onclick="showPage('rules')"><div class="emoji">📜</div><h3>قوانین بازی</h3><p>روش امتیازگیری</p></div>
+ </div>
+ <a class="channel" href="https://splus.ir/Qalamstan" target="_blank" rel="noopener noreferrer">📢 ورود به کانال قلمستان در سروش ↗</a>
+</section>
+
+<section id="game" class="page">
+ <h2 class="section-title">🏆 مسابقه ادبیات فارسی</h2>
+ <div id="gameIntro" class="panel">
+  <h3>آماده‌ای دانش خودت را بسنجی؟</h3>
+  <p class="muted">۱۰ سؤال تصادفی · زمان هر سؤال ۶۰ ثانیه · هزینه ورود ۲۰ سکه</p>
+  <p class="muted">جایزه ۴۰ سکه برای ۷ پاسخ درست یا بیشتر!</p>
+  <button class="btn" onclick="startGame()">شروع مسابقه</button>
+ </div>
+ <div id="quiz" class="panel" style="display:none">
+  <div class="stat"><span id="questionNo">سؤال ۱ از ۱۰</span><span id="time">۶۰ ثانیه</span></div>
+  <div class="timer"><div id="timerBar"></div></div>
+  <h3 id="questionText"></h3>
+  <div id="options"></div>
+  <p class="muted" id="feedback">یک گزینه را انتخاب کن.</p>
+ </div>
+ <div id="result" class="panel" style="display:none;text-align:center">
+  <div style="font-size:45px">🏅</div>
+  <h2>نتیجه مسابقه</h2>
+  <h1 id="score" style="color:var(--gold)">۰ از ۱۰</h1>
+  <p id="resultText" class="muted"></p>
+  <button class="btn" onclick="resetGame()">بازگشت به مسابقه</button>
+ </div>
+</section>
+
+<section id="daily" class="page">
+ <div class="hero">
+  <div class="symbol">🎁</div>
+  <h1>جایزه روزانه</h1>
+  <p>هر ۲۴ ساعت یک هدیه برای تو داریم.</p>
+ </div>
+ <div class="panel" style="text-align:center">
+  <h2 style="color:var(--gold)">۵۰ سکه رایگان</h2>
+  <div id="dailyTimer" style="font-size:25px;font-weight:900;margin:20px">آماده دریافت!</div>
+  <button class="btn" id="dailyBtn" onclick="claimDaily()">دریافت جایزه</button>
+  <p class="muted">هر حساب هر ۲۴ ساعت یک‌بار می‌تواند جایزه بگیرد.</p>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2 class="section-title">👤 پروفایل من</h2>
+ <div class="panel">
+  <div class="stat"><span>نام کاربری</span><b id="pName">-</b></div>
+  <div class="stat"><span>گروه سنی</span><b id="pAge">-</b></div>
+  <div class="stat"><span>موجودی سکه</span><b id="pCoins" style="color:var(--gold)">۱۰۰</b></div>
+  <div class="stat"><span>امتیاز علمی</span><b id="pScore">۰</b></div>
+  <div class="stat"><span>تعداد مسابقات</span><b id="pGames">۰</b></div>
+ </div>
+ <button class="btn dark" onclick="logout()">خروج از حساب</button>
+</section>
+
+<section id="rules" class="page">
+ <h2 class="section-title">📜 قوانین قلمستان</h2>
+ <div class="panel">
+  <div class="stat"><span>هزینه هر مسابقه</span><b>۲۰ سکه</b></div>
+  <div class="stat"><span>جایزه ۷ تا ۱۰ پاسخ درست</span><b>۴۰ سکه</b></div>
+  <div class="stat"><span>جایزه روزانه</span><b>۵۰ سکه</b></div>
+  <div class="stat"><span>زمان هر سؤال</span><b>۶۰ ثانیه</b></div>
+  <div class="stat"><span>امتیاز سؤال آسان</span><b>۱۰</b></div>
+  <div class="stat"><span>امتیاز سؤال متوسط</span><b>۲۰</b></div>
+  <div class="stat"><span>امتیاز سؤال سخت</span><b>۳۰</b></div>
+  <p class="muted">در هر مسابقه ۱۰ سؤال نمایش داده می‌شود. برای دریافت جایزه باید حداقل ۷ پاسخ درست داشته باشی. هزینه ورود در هر صورت کسر می‌شود.</p>
+ </div>
+</section>
+
+<footer>QALAMSTAN © 2026<br>ساخته شده برای دوستداران زبان فارسی</footer>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)"><span>⌂</span>خانه</button>
+ <button onclick="showPage('game',this)"><span>🏆</span>مسابقه</button>
+ <button onclick="showPage('daily',this)"><span>🎁</span>جایزه</button>
+ <button onclick="showPage('profile',this)"><span>👤</span>پروفایل</button>
+ <button onclick="showPage('rules',this)"><span>📜</span>قوانین</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let user=read('qs_user',null);
+let coins=read('qs_coins',100);
+let points=read('qs_points',0);
+let games=read('qs_games',0);
+let dailyEnd=read('qs_dailyEnd',0);
+let questions=[],index=0,correct=0,answered=false,timeLeft=60,timer=null;
+
+const bank=[
+["فردوسی سراینده کدام اثر است؟",["شاهنامه","بوستان","گلستان","مثنوی"],0,"آسان",10],
+["کتاب گلستان اثر کیست؟",["حافظ","سعدی","فردوسی","مولوی"],1,"آسان",10],
+["شاعر مثنوی معنوی کیست؟",["مولوی","خیام","سعدی","نظامی"],0,"آسان",10],
+["لقب حافظ چیست؟",["لسان‌الغیب","حکیم توس","شیخ اجل","پدر شعر نو"],0,"متوسط",20],
+["سراینده رباعیات مشهور کیست؟",["خیام","فردوسی","نظامی","عطار"],0,"آسان",10],
+["کتاب بوستان اثر کدام شاعر است؟",["سعدی","حافظ","مولوی","پروین"],0,"آسان",10],
+["آرایه تشبیه بر چه پایه‌ای است؟",["مانندی","تضاد","تکرار","پرسش"],0,"متوسط",20],
+["شعر نو فارسی با نام کدام شاعر پیوند دارد؟",["نیما یوشیج","حافظ","سعدی","رودکی"],0,"متوسط",20],
+["شاهنامه بیشتر درباره چیست؟",["داستان‌های حماسی","داستان عاشقانه","سفرنامه","طنز"],0,"متوسط",20],
+["نویسنده کلیله و دمنه در ترجمه مشهور فارسی کیست؟",["نصرالله منشی","سعدی","بیهقی","عطار"],0,"سخت",30],
+["آرایه تضاد یعنی چه؟",["آوردن واژه‌های مخالف","مانند کردن","تکرار صدا","اغراق"],0,"متوسط",20],
+["کدام شاعر به پدر شعر فارسی مشهور است؟",["رودکی","حافظ","خیام","مولوی"],0,"متوسط",20],
+["نویسنده تاریخ بیهقی کیست؟",["ابوالفضل بیهقی","فردوسی","سعدی","نظامی"],0,"سخت",30],
+["کدام گزینه یک قالب شعری است؟",["غزل","تشبیه","استعاره","کنایه"],0,"آسان",10],
+["معنی واژه ستایش چیست؟",["تحسین","سرزنش","اندوه","ترس"],0,"آسان",10],
+["کنایه چیست؟",["بیان غیرمستقیم منظور","تکرار یک واژه","هم‌معنی بودن","تضاد"],0,"سخت",30],
+["نظامی گنجوی سراینده کدام اثر است؟",["خمسه","شاهنامه","گلستان","دیوان شمس"],0,"متوسط",20],
+["معنی واژه خرد چیست؟",["عقل","غم","خشم","آرزو"],0,"آسان",10],
+["آرایه اغراق به چه معناست؟",["بزرگ‌نمایی","کوتاه‌گویی","تضاد","تکرار"],0,"متوسط",20],
+["کدام اثر از عطار نیشابوری است؟",["منطق‌الطیر","گلستان","شاهنامه","بوستان"],0,"سخت",30],
+["مثنوی در هر بیت چند قافیه مستقل دارد؟",["دو قافیه","یک قافیه","سه قافیه","چهار قافیه"],0,"سخت",30],
+["معنی واژه فرهیخته چیست؟",["دانش‌آموخته","نادان","خشمگین","خسته"],0,"آسان",10],
+["کدام شاعر سراینده شعر پرواز است؟",["بستگی به شعر دارد","فردوسی","سعدی","خیام"],0,"سخت",30],
+["استعاره به کدام آرایه نزدیک است؟",["تشبیه فشرده","تضاد","تکرار","پرسش"],0,"سخت",30],
+["کدام گزینه نام یک نویسنده ایرانی است؟",["جلال آل‌احمد","شکسپیر","هومر","دانته"],0,"متوسط",20],
+["معنی واژه نیکو چیست؟",["خوب","بد","سرد","دور"],0,"آسان",10],
+["حکایت معمولاً چه ویژگی دارد؟",["داستان کوتاه آموزنده","فهرست واژه‌ها","گزارش عددی","نامه اداری"],0,"آسان",10],
+["کدام واژه هم‌معنی شجاع است؟",["دلیر","ترسو","آرام","اندوهگین"],0,"آسان",10],
+["قافیه در شعر چیست؟",["آهنگ مشترک پایان مصراع‌ها","نام شاعر","تعداد بیت‌ها","موضوع شعر"],0,"متوسط",20],
+["کدام شاعر به شیخ اجل معروف است؟",["سعدی","حافظ","خیام","فردوسی"],0,"متوسط",20]
+];
+
+function save(){
+ localStorage.setItem('qs_user',JSON.stringify(user));
+ localStorage.setItem('qs_coins',coins);
+ localStorage.setItem('qs_points',points);
+ localStorage.setItem('qs_games',games);
+ localStorage.setItem('qs_dailyEnd',dailyEnd);
+ update();
+}
+function update(){
+ $('coinHead').textContent=coins;
+ $('pName').textContent=user?.name||'-';
+ $('pAge').textContent=user?.age||'-';
+ $('pCoins').textContent=coins;
+ $('pScore').textContent=points;
+ $('pGames').textContent=games;
+ $('welcome').textContent=user?'خوش آمدی '+user.name+'؛ آماده یک رقابت تازه‌ای؟':'به قلمستان خوش آمدی!';
+}
+function register(){
+ const name=$('username').value.trim();
+ if(name.length<2){alert('نام کاربری را درست وارد کن.');return}
+ user={name,age:$('age').value};save();showPage('home');
+}
+function showPage(id,btn){
+ if(!user&&id!=='register'){id='register'}
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ if(id==='daily')dailyUpdate();
+ update();
+}
+function startGame(){
+ if(coins<20){alert('برای شروع مسابقه حداقل ۲۰ سکه لازم داری.');return}
+ coins-=20;save();
+ questions=[...bank].sort(()=>Math.random()-.5).slice(0,10);
+ index=0;correct=0;
+ $('gameIntro').style.display='none';
+ $('result').style.display='none';
+ $('quiz').style.display='block';
+ renderQuestion();
+}
+function renderQuestion(){
+ if(index>=10){finish();return}
+ answered=false;timeLeft=60;
+ const q=questions[index];
+ $('questionNo').textContent='سؤال '+(index+1)+' از ۱۰ · '+q[3];
+ $('questionText').textContent=q[0];
+ $('feedback').textContent='یک گزینه را انتخاب کن.';
+ $('options').innerHTML='';
+ q[1].forEach((option,i)=>{
+  const b=document.createElement('button');
+  b.className='option';b.textContent=(i+1)+' ـ '+option;
+  b.onclick=()=>answer(i);
+  $('options').appendChild(b);
+ });
+ clock();
+}
+function clock(){
+ clearInterval(timer);
+ $('time').textContent=timeLeft+' ثانیه';
+ $('timerBar').style.width=(timeLeft/60*100)+'%';
+ timer=setInterval(()=>{
+  timeLeft--;
+  $('time').textContent=timeLeft+' ثانیه';
+  $('timerBar').style.width=(timeLeft/60*100)+'%';
+  if(timeLeft<=0){clearInterval(timer);nextQuestion('زمان تمام شد!')}
+ },1000);
+}
+function answer(i){
+ if(answered)return;
+ answered=true;clearInterval(timer);
+ const q=questions[index];
+ document.querySelectorAll('.option').forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q[2])b.classList.add('selected');
+ });
+ if(i===q[2]){
+  correct++;points+=q[5];save();
+  $('feedback').textContent='آفرین! پاسخ درست بود.';
+ }else $('feedback').textContent='پاسخ درست: '+q[1][q[2]];
+ setTimeout(()=>{index++;renderQuestion()},1000);
+}
+function nextQuestion(msg){
+ if(answered)return;
+ answered=true;
+ $('feedback').textContent=msg+' پاسخ ثبت نشد.';
+ document.querySelectorAll('.option').forEach(b=>b.disabled=true);
+ setTimeout(()=>{index++;renderQuestion()},1000);
+}
+function finish(){
+ clearInterval(timer);games++;
+ if(correct>=7)coins+=40;
+ save();
+ $('quiz').style.display='none';$('result').style.display='block';
+ $('score').textContent=correct+' از ۱۰';
+ $('resultText').textContent=correct>=7?
+ 'عالی بود! ۴۰ سکه جایزه بردی. امتیاز علمی سؤال‌های درست هم ثبت شد.':
+ 'این بار جایزه مسابقه نگرفتی. هزینه ورود هم برگردانده نمی‌شود. دوباره تمرین کن!';
+}
+function resetGame(){
+ $('result').style.display='none';$('gameIntro').style.display='block';
+}
+function dailyUpdate(){
+ const now=Date.now();
+ if(dailyEnd>now){
+  $('dailyBtn').disabled=true;
+  $('dailyBtn').textContent='جایزه دریافت شده';
+ }else{
+  $('dailyBtn').disabled=false;
+  $('dailyBtn').textContent='دریافت ۵۰ سکه';
+ }
+}
+function claimDaily(){
+ if(Date.now()<dailyEnd){dailyUpdate();return}
+ coins+=50;dailyEnd=Date.now()+86400000;save();dailyUpdate();
+ alert('۵۰ سکه به حسابت اضافه شد!');
+}
+setInterval(()=>{
+ if($('daily').classList.contains('active')){
+  const remain=Math.max(0,dailyEnd-Date.now());
+  if(remain===0)$('dailyTimer').textContent='آماده دریافت!';
+  else{
+   const h=Math.floor(remain/3600000);
+   const m=Math.floor(remain%3600000/60000);
+   const s=Math.floor(remain%60000/1000);
+   $('dailyTimer').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
+  }
+  dailyUpdate();
+ }
+},1000);
+function logout(){
+ if(!confirm('از حساب خارج شوی؟'))return;
+ user=null;localStorage.removeItem('qs_user');
+ showPage('register');
+}
+update();
+if(user)showPage('home');
+</script>
+</body>
+</html>
